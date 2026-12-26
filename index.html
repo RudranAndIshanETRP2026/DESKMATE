@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10110f">
+<title>DESKMATE — Make Time Count.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #10110f;
+  --panel: #191a17;
+  --text: #f3f2ec;
+  --muted: #999b91;
+  --accent: #c8f169;
+  --line: #30312c;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+nav {
+  height: 76px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-button {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 11px 18px;
+  font-size: 12px;
+}
+
+.hero {
+  min-height: 680px;
+  padding: 110px 8% 90px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+h1 {
+  font-size: clamp(54px, 7vw, 92px);
+  line-height: .99;
+  letter-spacing: -6px;
+  max-width: 650px;
+}
+
+h1 span { color: var(--accent); }
+
+.hero-copy {
+  color: var(--muted);
+  max-width: 420px;
+  line-height: 1.8;
+  margin-top: 28px;
+  font-size: 15px;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.button {
+  display: inline-block;
+  padding: 15px 23px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.primary {
+  background: var(--accent);
+  color: #151710;
+}
+
+.primary:hover { background: #d9ff86; transform: translateY(-2px); }
+
+.secondary {
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.secondary:hover { border-color: var(--accent); }
+
+.product-stage {
+  min-height: 390px;
+  background:
+    radial-gradient(ellipse at center, #30352a 0%, #1b1e18 45%, #12130f 75%);
+  border: 1px solid #34382c;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.product {
+  width: 260px;
+  height: 180px;
+  background: linear-gradient(145deg, #30312e, #111210);
+  border: 2px solid #55574e;
+  border-radius: 16px;
+  transform: perspective(800px) rotateX(9deg) rotateY(-12deg);
+  box-shadow: 25px 35px 70px #0009;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.screen {
+  width: 155px;
+  height: 66px;
+  border: 4px solid #090a08;
+  border-radius: 5px;
+  background: #a6c18c;
+  color: #1c2916;
+  display: grid;
+  place-items: center;
+  font-family: monospace;
+  font-size: 23px;
+  box-shadow: inset 0 0 15px #283b20;
+}
+
+.screen small {
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.device-buttons {
+  display: flex;
+  gap: 17px;
+}
+
+.device-buttons i {
+  width: 11px;
+  height: 11px;
+  background: #c4c6bb;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 3px #fff;
+}
+
+.stage-label {
+  position: absolute;
+  bottom: 22px;
+  color: #a6a99b;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.section {
+  padding: 105px 8%;
+  border-top: 1px solid var(--line);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 48px;
+}
+
+h2 {
+  font-size: clamp(36px, 5vw, 58px);
+  letter-spacing: -3px;
+  line-height: 1.05;
+}
+
+.section-heading p {
+  color: var(--muted);
+  max-width: 320px;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.feature {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 30px;
+  min-height: 205px;
+  border-radius: 7px;
+}
+
+.feature-number {
+  color: var(--accent);
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.feature h3 {
+  margin-top: 40px;
+  font-size: 20px;
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.product-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 38px;
+  border-radius: 8px;
+}
+
+.product-card.pro { border-color: #687d42; }
+
+.tag {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.product-card h3 {
+  font-size: 34px;
+  margin-top: 20px;
+  letter-spacing: -1px;
+}
+
+.product-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 14px;
+}
+
+.product-card ul {
+  list-style: none;
+  margin-top: 25px;
+  color: #d5d6cd;
+  font-size: 13px;
+}
+
+.product-card li { margin: 12px 0; }
+.product-card li::before {
+  content: "↗";
+  color: var(--accent);
+  margin-right: 10px;
+}
+
+.roadmap {
+  max-width: 750px;
+  border-left: 1px solid #555b46;
+  margin-left: 10px;
+}
+
+.roadmap-item {
+  padding: 0 0 42px 30px;
+  position: relative;
+}
+
+.roadmap-item::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.roadmap-item small {
+  color: var(--accent);
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.roadmap-item h3 { margin-top: 9px; font-size: 20px; }
+.roadmap-item p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+  line-height: 1.7;
+}
+
+.cta {
+  margin: 0 8% 100px;
+  background: var(--accent);
+  color: #151710;
+  padding: 65px;
+  border-radius: 8px;
+}
+
+.cta h2 { max-width: 550px; }
+.cta p { margin-top: 15px; font-size: 14px; opacity: .75; }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 35px 8%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+  gap: 20px;
+}
+
+@media(max-width: 800px) {
+  nav { padding: 0 6%; }
+  .nav-links { display: none; }
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 85px 7%;
+    gap: 45px;
+  }
+  h1 { letter-spacing: -3px; }
+  .product-stage { min-height: 330px; }
+  .section { padding: 75px 7%; }
+  .section-heading { display: block; }
+  .section-heading p { margin-top: 18px; }
+  .features, .products { grid-template-columns: 1fr; }
+  .cta { margin: 0 7% 70px; padding: 40px 28px; }
+  footer { padding: 30px 7%; flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="#">DESK<span>MATE.</span></a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#products">Products</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+  <a class="nav-button" href="#products">Explore DESKMATE ↗</a>
+</nav>
+
+<main>
+<section class="hero">
+  <div>
+    <div class="eyebrow">A better way to focus</div>
+    <h1>Make time <span>count.</span></h1>
+    <p class="hero-copy">
+      Meet DESKMATE. A thoughtfully designed desk companion
+      built to make focused work feel simple, intentional,
+      and distraction-free.
+    </p>
+    <div class="actions">
+      <a class="button primary" href="#products">Discover the devices ↗</a>
+      <a class="button secondary" href="#features">Why DESKMATE?</a>
+    </div>
+  </div>
+
+  <div class="product-stage">
+    <div class="product">
+      <div class="screen">
+        <div>
+          <small>FOCUS SESSION</small><br>
+          24:59
+        </div>
+      </div>
+      <div class="device-buttons">
+        <i></i><i></i><i></i>
+      </div>
+    </div>
+    <div class="stage-label">DESKMATE / CONCEPT DEVICE</div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">The philosophy</div>
+      <h2>Less distraction.<br>More intention.</h2>
+    </div>
+    <p>
+      Your desk should be a place where ideas happen.
+      DESKMATE is designed to keep your attention on what matters.
+    </p>
+  </div>
+
+  <div class="features">
+    <article class="feature">
+      <div class="feature-number">01 / FOCUS</div>
+      <h3>Structured sessions</h3>
+      <p>Switch between focused work, deep work, and breaks.</p>
+    </article>
+    <article class="feature">
+      <div class="feature-number">02 / CLARITY</div>
+      <h3>At-a-glance display</h3>
+      <p>See your current session and remaining time without opening an app.</p>
+    </article>
+    <article class="feature">
+      <div class="feature-number">03 / PROGRESS</div>
+      <h3>Keep moving</h3>
+      <p>Track completed sessions and build a consistent routine.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">The lineup</div>
+      <h2>Two ways to<br>find your flow.</h2>
+    </div>
+    <p>
+      Different levels of functionality.
+      One simple purpose: helping you focus.
+    </p>
+  </div>
+
+  <div class="products">
+    <article class="product-card">
+      <div class="tag">The essential</div>
+      <h3>DESKMATE Student</h3>
+      <p>
+        Everything you need to build a focused routine,
+        without unnecessary complexity.
+      </p>
+      <ul>
+        <li>16×2 character LCD</li>
+        <li>Three-button interface</li>
+        <li>Focus, Deep Work and Break modes</li>
+        <li>Session tracking</li>
+        <li>USB-C power (planned)</li>
+      </ul>
+    </article>
+
+    <article class="product-card pro">
+      <div class="tag">The advanced experience</div>
+      <h3>DESKMATE Pro</h3>
+      <p>
+        A more refined desk companion, designed for
+        people who want more control.
+      </p>
+      <ul>
+        <li>OLED display (planned)</li>
+        <li>Customizable sessions (planned)</li>
+        <li>Expanded session statistics (planned)</li>
+        <li>Wireless capabilities (planned)</li>
+        <li>Premium enclosure (planned)</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="roadmap">
+  <div class="eyebrow">Building in public</div>
+  <h2 style="margin-bottom:50px">From prototype<br>to product.</h2>
+
+  <div class="roadmap">
+    <div class="roadmap-item">
+      <small>PHASE 01 / PROTOTYPE</small>
+      <h3>The first working DESKMATE</h3>
+      <p>Building and testing the core timer experience.</p>
+    </div>
+    <div class="roadmap-item">
+      <small>PHASE 02 / HARDWARE</small>
+      <h3>Refining the electronics</h3>
+      <p>Exploring the ESP32-C3 platform and cleaner hardware integration.</p>
+    </div>
+    <div class="roadmap-item">
+      <small>PHASE 03 / DESIGN</small>
+      <h3>A proper home on your desk</h3>
+      <p>Developing the enclosure, layout and final user experience.</p>
+    </div>
+    <div class="roadmap-item">
+      <small>PHASE 04 / VALIDATION</small>
+      <h3>Testing with real users</h3>
+      <p>Gathering feedback and improving the product before launch.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="eyebrow" style="color:#303b1d">The DESKMATE project</div>
+  <h2>Make room for what matters.</h2>
+  <p>Built with intention. Designed for focus.</p>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#">DESK<span>MATE.</span></a>
+  <span>© 2026 DESKMATE. An independent product project.</span>
+  <span>Made for focused minds.</span>
+</footer>
+
+</body>
+</html>
